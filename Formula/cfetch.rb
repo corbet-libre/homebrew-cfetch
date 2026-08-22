@@ -2,25 +2,25 @@ class Cfetch < Formula
   desc "Agent memory: ring-ordered recall over a shared brain, with native Claude Code and Codex hooks"
   homepage "https://github.com/corbet-labs/cfetch"
   license "FSL-1.1-ALv2"
-  version "0.9.4"
+  version "0.9.5"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.4/mac-cfetch-remote-arm64-v0.9.4.tar.gz"
-      sha256 "7e290885664b9b4391233598bb7a43b120f65cf8e5e219b5907b52a82ba9b912"
+      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.5/mac-cfetch-remote-arm64-v0.9.5.tar.gz"
+      sha256 "aea2f35d3a11998f3e33756b0258c6235d402a33640147da497de3536b3e416c"
     else
-      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.4/mac-cfetch-remote-x86_64-v0.9.4.tar.gz"
-      sha256 "f1ac8aac49ce897df6dde8ad8a4dd05b39402f85356b4cd3eccda0a23659896b"
+      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.5/mac-cfetch-remote-x86_64-v0.9.5.tar.gz"
+      sha256 "a9167c41f400dacea8d677a5ee742f0994d438497f6bf8085bfd8dc6f478fc41"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.4/linux-cfetch-remote-arm64-v0.9.4.tar.gz"
-      sha256 "8eaf90bb59d8609aa8e72395f0789c26be96a914737a9d4116e36a2dc569ffbd"
+      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.5/linux-cfetch-remote-arm64-v0.9.5.tar.gz"
+      sha256 "8cfbe765b9b49699cec4fdec607482f88703ba02ab7b5da1be729e3adccc3f82"
     else
-      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.4/linux-cfetch-remote-x86_64-v0.9.4.tar.gz"
-      sha256 "7d6424ebafcaf910e95b95e54e3ca8ee037e0928b5178b23b9be0e675de19604"
+      url "https://github.com/corbet-labs/cfetch/releases/download/v0.9.5/linux-cfetch-remote-x86_64-v0.9.5.tar.gz"
+      sha256 "cc877c02282fe41f74bc9cb0ae17804b853bd223e76030cd2902e1fedd014233"
     end
   end
 
