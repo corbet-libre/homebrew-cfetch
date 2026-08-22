@@ -2,15 +2,15 @@ class Cfetch < Formula
   desc "Agent memory: ring-ordered recall over a shared brain, with native Claude Code and Codex hooks"
   homepage "https://github.com/julian-corbet/cfetch"
   license "FSL-1.1-ALv2"
-  version "0.9.1"
+  version "0.9.2"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/julian-corbet/cfetch/releases/download/v0.9.1/mac-cfetch-arm64-v0.9.1.tar.gz"
-      sha256 "8b6e00662c27b4a0f9c1b1f4de074124bcc492d431fdfae4e2708b49e92f7dc4"
+      url "https://github.com/julian-corbet/cfetch/releases/download/v0.9.2/mac-cfetch-arm64-v0.9.2.tar.gz"
+      sha256 "609cdf3f62c1633bb9cda85b2130179a63f7417c08baed3354d7925f59518eaf"
     else
-      url "https://github.com/julian-corbet/cfetch/releases/download/v0.9.1/mac-cfetch-x86_64-v0.9.1.tar.gz"
-      sha256 "7739490b505196c5cba9ee57f2ee618d1008e4826baded913d576c99c2a39af4"
+      url "https://github.com/julian-corbet/cfetch/releases/download/v0.9.2/mac-cfetch-x86_64-v0.9.2.tar.gz"
+      sha256 "7b6e991a99a7d9141f6eb958d0112b8344e05fe1666bd70dadac3825956f235e"
     end
   end
 
@@ -19,8 +19,8 @@ class Cfetch < Formula
     # than resolving to an x86_64 tarball that cannot execute.
     odie "cfetch has no linux-arm64 build; install from source" if Hardware::CPU.arm?
 
-    url "https://github.com/julian-corbet/cfetch/releases/download/v0.9.1/linux-cfetch-x86_64-v0.9.1.tar.gz"
-    sha256 "5c76c9c6ae324e8873bfedf71ad412cddb49c73a733a398157cc9750f3497637"
+    url "https://github.com/julian-corbet/cfetch/releases/download/v0.9.2/linux-cfetch-x86_64-v0.9.2.tar.gz"
+    sha256 "81723859e27cc1474b860195ac5c4b2ec56035ced3696320150b9ad456c9089c"
   end
 
   def install
