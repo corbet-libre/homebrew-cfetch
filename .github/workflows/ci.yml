@@ -1,0 +1,101 @@
+name: Formula
+
+# Installs the formula the way a user would, on runners that ship Homebrew.
+# A tap whose formula was never installed is a promise, not a package: the
+# checksums can be right and the install block still reference a path the
+# archive does not contain.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly, so a release that silently breaks the formula surfaces without
+    # waiting for someone to try installing it.
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest   # Apple silicon
+          - os: ubuntu-latest  # Linux x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Homebrew is not on PATH on the Linux images; the official action puts
+      # it there on both platforms.
+      - uses: Homebrew/actions/setup-homebrew@master
+
+      # Homebrew refuses to install a formula given as a bare file path, so the
+      # checked-out repo is mounted AS the tap. That also means the working
+      # tree is what gets tested, not whatever main currently holds.
+      - name: Mount this checkout as the tap
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/corbet-labs/homebrew-cfetch"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          brew tap
+          test -f "$tap_dir/Formula/cfetch.rb"
+
+      - name: Install
+        run: brew install --formula corbet-labs/cfetch/cfetch
+
+      - name: Run the installed binary
+        run: |
+          cfetch --version
+          # The formula's version must match what the binary reports, or the
+          # tap is advertising something other than what it installs.
+          formula_version=$(sed -n 's/^  version "\(.*\)"/\1/p' Formula/cfetch.rb)
+          cfetch --version | grep -qw "$formula_version" || {
+            echo "::error::formula says $formula_version, binary says $(cfetch --version)"
+            exit 1
+          }
+
+      - name: brew test
+        run: brew test corbet-labs/cfetch/cfetch
+
+      - name: Installed files
+        run: brew list cfetch
+
+  # The published tap, exercised exactly as a user meets it: no checkout, no
+  # mounted working tree, and no explicit `brew tap` — the three-part name is
+  # supposed to tap on its own. That claim was never tested by the job above,
+  # which mounts the tap by hand before installing.
+  oneliner:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+          - os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+
+      # setup-homebrew trusts the tap it is running inside, so the starting
+      # state has to be undone before the untapped case can be tested at all.
+      - name: Start from genuinely untapped
+        run: |
+          brew untap corbet-labs/cfetch 2>/dev/null || true
+          brew tap | tee taps.txt
+          if grep -qx 'corbet-labs/cfetch' taps.txt; then
+            echo "::error::tap still present; this job cannot test auto-tapping"
+            exit 1
+          fi
+
+      - name: Install by fully-qualified name alone
+        run: brew install corbet-labs/cfetch/cfetch
+
+      - name: The tap was added as a side effect, so upgrades keep working
+        run: |
+          brew tap | grep -qx 'corbet-labs/cfetch'
+          cfetch --version

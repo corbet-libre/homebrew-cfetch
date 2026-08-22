@@ -5,7 +5,7 @@ Homebrew tap for [cfetch](https://github.com/julian-corbet/cfetch) — agent mem
 ## Install
 
 ```bash
-brew tap julian-corbet/cfetch
+brew tap corbet-labs/cfetch
 brew install cfetch
 ```
 
