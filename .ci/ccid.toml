@@ -6,3 +6,14 @@ project = "homebrew-cfetch"
 [checks.syntax]
 kind = "commands"
 commands = [["ruby", "-c", "Formula/cfetch.rb"]]
+
+# Pre-existing checks above preserved verbatim; Crow job wiring appended below.
+
+[render]
+tool_revision = "77a5ac18542750de020ebf753d22c3200530282b"
+
+[jobs.verify]
+scheduler = "crow"
+checks = ["syntax"]
+workflow = "repository-jobs"
+command = ["bash", ".ci/run-cached.sh"]
